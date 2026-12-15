@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>مركز عالم الهاتف | الأسعار والخدمات</title>
+    
+    <!-- استدعاء خط تجوال العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#090d16',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        brand: {
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ملف Manifest مدمج لدعم التثبيت كتطبيق على الأندرويد (PWA) -->
+    <link rel="manifest" id="pwa-manifest">
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+
+        /* تأثيرات البطاقات والزجاج */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* حركات انتقالية سلسة */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* السماح بتحديد النصوص داخل حقول الإدخال */
+        input, textarea, select {
+            user-select: text;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-24 flex flex-col items-center">
+
+    <!-- حاوية التطبيق الرئيسية (بأبعاد الهاتف على الشاشات الكبيرة ومتجاوبة بالكامل) -->
+    <div class="w-full max-w-lg min-h-screen bg-dark-950 relative shadow-2xl border-x border-slate-800/60 flex flex-col">
+
+        <!-- الشريط العلوي (Header) -->
+        <header class="sticky top-0 z-30 glass-nav px-4 py-3.5 flex items-center justify-between border-b border-slate-800/80">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-blue-500/20 text-white text-xl">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg text-white leading-tight">مركز عالم الهاتف</h1>
+                    <p class="text-xs text-slate-400 flex items-center gap-1">
+                        <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                        <span id="status-text">البصرة - شط العرب - الزريجي</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- زر التثبيت (يظهر إذا كان مدعوماً) -->
+                <button id="install-btn" class="hidden bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 border border-blue-500/30 px-2.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i>
+                    <span>تثبيت</span>
+                </button>
+
+                <!-- زر وضع المدير -->
+                <button onclick="openAdminModal()" id="admin-toggle-btn" class="w-10 h-10 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-slate-300 transition active:scale-95" title="لوحة الإدارة">
+                    <i class="fa-solid fa-lock" id="admin-lock-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- شريط تنبيه وضع المدير (يظهر عند تسجيل الدخول كمدير) -->
+        <div id="admin-banner" class="hidden bg-gradient-to-r from-amber-600/20 via-amber-500/20 to-amber-600/20 border-b border-amber-500/30 px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-amber-400 text-xs font-bold">
+                <i class="fa-solid fa-user-shield text-sm"></i>
+                <span>وضع الإدارة مفعّل (يمكنك الإضافة والتعديل)</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="openBackupModal()" class="text-xs bg-slate-800 text-slate-200 px-2.5 py-1 rounded-lg border border-slate-700 hover:bg-slate-700">
+                    <i class="fa-solid fa-database ml-1"></i>نسخ احتياطي
+                </button>
+                <button onclick="logoutAdmin()" class="text-xs bg-red-500/20 text-red-400 px-2.5 py-1 rounded-lg border border-red-500/30 hover:bg-red-500/30 font-bold">
+                    خروج
+                </button>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي المتغير حسب التبويب -->
+        <main class="flex-1 p-4 space-y-5">
+
+            <!-- قسم: الواجهة الرئيسية وتفاصيل المركز -->
+            <section id="tab-home" class="space-y-4 fade-in">
+                
+                <!-- بطاقة الترحيب والموقع -->
+                <div class="rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-900 p-5 text-white shadow-xl shadow-blue-900/20 relative overflow-hidden">
+                    <div class="absolute -left-6 -bottom-6 opacity-10 text-8xl">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <span class="inline-block bg-white/15 backdrop-blur-md text-xs font-bold px-3 py-1 rounded-full mb-2 border border-white/10">
+                        أهلاً بكم في مركزنا
+                    </span>
+                    <h2 class="text-2xl font-black mb-1">📱 مركز عالم الهاتف</h2>
+                    <p class="text-blue-100 text-sm flex items-center gap-1.5 mt-2">
+                        <i class="fa-solid fa-location-dot text-amber-300"></i>
+                        <span>البصرة / شط العرب / الزريجي</span>
+                    </p>
+
+                    <!-- أزرار التواصل المباشر -->
+                    <div class="grid grid-cols-2 gap-3 mt-5 relative z-10">
+                        <a href="https://wa.me/9647781310390" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/30 transition active:scale-95 text-sm">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>واتساب مباشر</span>
+                        </a>
+                        <a href="tel:07747226712" class="bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/20 font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 transition active:scale-95 text-sm">
+                            <i class="fa-solid fa-phone-volume"></i>
+                            <span>اتصال هاتفي</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- أرقام التواصل للنسخ السريع -->
+                <div class="glass-card rounded-2xl p-4 space-y-2.5">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">أرقام التواصل المباشرة</h3>
+                    <div class="flex items-center justify-between bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">واتساب</div>
+                                <div class="font-bold text-slate-100 tracking-wide" dir="ltr">0778 131 0390</div>
+                            </div>
+                        </div>
+                        <button onclick="copyText('07781310390')" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">
+                            <i class="fa-regular fa-copy ml-1"></i>نسخ
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">اتصال</div>
+                                <div class="font-bold text-slate-100 tracking-wide" dir="ltr">0774 722 6712</div>
+                            </div>
+                        </div>
+                        <button onclick="copyText('07747226712')" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">
+                            <i class="fa-regular fa-copy ml-1"></i>نسخ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- خدمات المركز -->
+                <div class="glass-card rounded-2xl p-4">
+                    <h3 class="font-bold text-base text-white mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-star text-amber-400"></i>
+                        <span>خدماتنا المتوفرة</span>
+                    </h3>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <div class="flex items-center gap-3 bg-slate-900/70 p-3 rounded-xl border border-slate-800/80">
+                            <span class="text-xl">🔧</span>
+                            <span class="font-bold text-sm text-slate-200">صيانة (آيفون وأندرويد)</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-slate-900/70 p-3 rounded-xl border border-slate-800/80">
+                            <span class="text-xl">📺</span>
+                            <span class="font-bold text-sm text-slate-200">صيانة شاشات التلفاز</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-slate-900/70 p-3 rounded-xl border border-slate-800/80">
+                            <span class="text-xl">🎧</span>
+                            <span class="font-bold text-sm text-slate-200">جميع إكسسوارات الهاتف</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-slate-900/70 p-3 rounded-xl border border-slate-800/80">
+                            <span class="text-xl">📶</span>
+                            <span class="font-bold text-sm text-slate-200">خطوط (آسيا وأثير) + رصيد</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-slate-900/70 p-3 rounded-xl border border-slate-800/80">
+                            <span class="text-xl">🎮</span>
+                            <span class="font-bold text-sm text-slate-200">شحن جميع الألعاب</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أوقات الدوام -->
+                <div class="glass-card rounded-2xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-base text-white flex items-center gap-2">
+                            <i class="fa-regular fa-clock text-cyan-400"></i>
+                            <span>أوقات الدوام الرسمي</span>
+                        </h3>
+                        <span id="open-badge" class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                            مفتوح الآن
+                        </span>
+                    </div>
+                    
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between bg-slate-900/70 p-3 rounded-xl border border-slate-800/80">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                <span class="text-sm font-bold text-slate-200">الفترة الصباحية</span>
+                            </div>
+                            <span class="text-xs font-bold text-cyan-300 bg-cyan-950/60 px-2.5 py-1 rounded-lg border border-cyan-800/40">
+                                8:00 ص - 12:00 م
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-slate-900/70 p-3 rounded-xl border border-slate-800/80">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span>
+                                <span class="text-sm font-bold text-slate-200">الفترة المسائية الأولى</span>
+                            </div>
+                            <span class="text-xs font-bold text-cyan-300 bg-cyan-950/60 px-2.5 py-1 rounded-lg border border-cyan-800/40">
+                                2:00 م - 6:00 م
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-slate-900/70 p-3 rounded-xl border border-slate-800/80">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+                                <span class="text-sm font-bold text-slate-200">الفترة المسائية الثانية</span>
+                            </div>
+                            <span class="text-xs font-bold text-cyan-300 bg-cyan-950/60 px-2.5 py-1 rounded-lg border border-cyan-800/40">
+                                8:00 م - 11:00 م
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- اختصارات سريعة للأقسام -->
+                <div class="pt-1">
+                    <h3 class="text-xs font-bold text-slate-400 mb-2.5 px-1">تصفح قوائم الأسعار مباشرة:</h3>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button onclick="switchTab('screens')" class="glass-card hover:bg-slate-800 p-3.5 rounded-2xl flex flex-col items-center justify-center gap-2 text-center transition active:scale-95">
+                            <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-mobile-screen"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-200">الشاشات</span>
+                        </button>
+                        <button onclick="switchTab('charging')" class="glass-card hover:bg-slate-800 p-3.5 rounded-2xl flex flex-col items-center justify-center gap-2 text-center transition active:scale-95">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-plug-circle-bolt"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-200">فلاتات الشحن</span>
+                        </button>
+                        <button onclick="switchTab('boards')" class="glass-card hover:bg-slate-800 p-3.5 rounded-2xl flex flex-col items-center justify-center gap-2 text-center transition active:scale-95">
+                            <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-200">البوردات</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم: قوائم الأسعار (الشاشات / فلاتات الشحن / البوردات) -->
+            <section id="tab-catalog" class="hidden space-y-4 fade-in">
+                
+                <!-- عنوان القسم وعدد العناصر -->
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 id="catalog-title" class="text-xl font-black text-white">قائمة الشاشات</h2>
+                        <p id="catalog-subtitle" class="text-xs text-slate-400">أسعار الشاشات المتوفرة مع التركيب</p>
+                    </div>
+                    <span id="items-count-badge" class="bg-blue-500/15 text-blue-400 border border-blue-500/20 text-xs font-bold px-3 py-1 rounded-full">
+                        0 قطعة
+                    </span>
+                </div>
+
+                <!-- شريط البحث الفوري -->
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="search-input" oninput="renderItems()" placeholder="ابحث عن نوع الجهاز (مثال: ايفون 13، A54، نوت 12)..." 
+                        class="w-full bg-slate-900 border border-slate-700/80 focus:border-blue-500 rounded-xl py-3 pr-10 pl-10 text-sm text-white placeholder-slate-500 outline-none transition">
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- زر إضافة قطعة جديدة (يظهر فقط في وضع المدير) -->
+                <button id="add-item-btn" onclick="openItemModal()" class="hidden w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2 transition active:scale-98">
+                    <i class="fa-solid fa-plus-circle text-lg"></i>
+                    <span id="add-item-btn-text">إضافة قطعة جديدة</span>
+                </button>
+
+                <!-- قائمة العناصر -->
+                <div id="items-list" class="space-y-3">
+                    <!-- يتم توليد البطاقات هنا عبر الجافاسكربت -->
+                </div>
+
+                <!-- حالة عدم وجود نتائج -->
+                <div id="empty-state" class="hidden py-12 text-center space-y-3">
+                    <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 mx-auto flex items-center justify-center text-2xl text-slate-500">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-300">لا توجد نتائج مطابقة</h3>
+                    <p class="text-xs text-slate-500 max-w-xs mx-auto">جرب البحث باسم جهاز آخر أو تواصل معنا عبر الواتساب للاستفسار عن توفر القطعة.</p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- شريط التنقل السفلي (Bottom Navigation) -->
+        <nav class="fixed bottom-0 w-full max-w-lg glass-nav z-40 px-2 py-2 grid grid-cols-4 gap-1">
+            <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-blue-400 bg-blue-500/10 transition">
+                <i class="fa-solid fa-store text-lg mb-1"></i>
+                <span class="text-[11px] font-bold">المركز</span>
+            </button>
+            <button onclick="switchTab('screens')" id="nav-screens" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-mobile-screen text-lg mb-1"></i>
+                <span class="text-[11px] font-bold">الشاشات</span>
+            </button>
+            <button onclick="switchTab('charging')" id="nav-charging" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-plug-circle-bolt text-lg mb-1"></i>
+                <span class="text-[11px] font-bold">فلاتات الشحن</span>
+            </button>
+            <button onclick="switchTab('boards')" id="nav-boards" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-microchip text-lg mb-1"></i>
+                <span class="text-[11px] font-bold">البوردات</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- ================= النوافذ المنبثقة (Modals) ================= -->
+
+    <!-- 1. نافذة تسجيل دخول المدير -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-dark-900 border border-slate-700 rounded-2xl w-full max-w-sm p-5 space-y-4 fade-in shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-blue-400"></i>
+                    <span>دخول إدارة المركز</span>
+                </h3>
+                <button onclick="closeModal('admin-login-modal')" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-400">أدخل الرمز السري للإدارة لتتمكن من إضافة وتعديل أسعار القطع. (الرمز الافتراضي: <span class="text-amber-400 font-bold">1234</span>)</p>
+            <div>
+                <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="8" placeholder="أدخل الرمز السري..." 
+                    class="w-full bg-slate-950 border border-slate-700 focus:border-blue-500 rounded-xl p-3 text-center text-lg tracking-widest text-white outline-none">
+                <p id="pin-error" class="hidden text-xs text-red-400 mt-1.5 text-center font-bold">الرمز السري غير صحيح!</p>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button onclick="verifyAdminPin()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl transition">
+                    دخول
+                </button>
+                <button onclick="closeModal('admin-login-modal')" class="px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl transition">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. نافذة إضافة / تعديل قطعة -->
+    <div id="item-form-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-dark-900 border border-slate-700 rounded-2xl w-full max-w-sm p-5 space-y-4 fade-in shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 id="item-modal-title" class="font-bold text-lg text-white">إضافة قطعة جديدة</h3>
+                <button onclick="closeModal('item-form-modal')" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <input type="hidden" id="edit-item-id">
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 mb-1">القسم</label>
+                    <select id="item-category" class="w-full bg-slate-950 border border-slate-700 focus:border-blue-500 rounded-xl p-3 text-sm text-white outline-none">
+                        <option value="screens">📱 قائمة الشاشات</option>
+                        <option value="charging">🔌 قائمة فلاتات الشحن</option>
+                        <option value="boards">🎛️ قائمة البوردات</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 mb-1">اسم الجهاز / القطعة *</label>
+                    <input type="text" id="item-name" placeholder="مثال: شاشة ايفون 13 برو ماكس وكالة" 
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-blue-500 rounded-xl p-3 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 mb-1">السعر (بالدينار العراقي أو الدولار) *</label>
+                    <input type="text" id="item-price" placeholder="مثال: 45,000 د.ع" 
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-blue-500 rounded-xl p-3 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 mb-1">ملاحظات أو نوع الجودة (اختياري)</label>
+                    <input type="text" id="item-note" placeholder="مثال: أصلي وكالة / مع ضمان / شامل التركيب" 
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-blue-500 rounded-xl p-3 text-sm text-white outline-none">
+                </div>
+            </div>
+
+            <div class="flex gap-2 pt-2">
+                <button onclick="saveItem()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition">
+                    حفظ البيانات
+                </button>
+                <button onclick="closeModal('item-form-modal')" class="px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-3 rounded-xl transition">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. نافذة تأكيد الحذف -->
+    <div id="delete-confirm-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-dark-900 border border-slate-700 rounded-2xl w-full max-w-xs p-5 space-y-4 fade-in text-center shadow-2xl">
+            <div class="w-12 h-12 rounded-full bg-red-500/15 text-red-400 mx-auto flex items-center justify-center text-xl">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <div>
+                <h3 class="font-bold text-base text-white">حذف القطعة؟</h3>
+                <p class="text-xs text-slate-400 mt-1">هل أنت متأكد من حذف هذه القطعة من القائمة؟ لا يمكن التراجع عن هذا الإجراء.</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="confirmDelete()" class="flex-1 bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 rounded-xl text-sm transition">
+                    نعم، احذف
+                </button>
+                <button onclick="closeModal('delete-confirm-modal')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl text-sm transition">
+                    تراجع
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. نافذة النسخ الاحتياطي وتغيير الرمز السري -->
+    <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-dark-900 border border-slate-700 rounded-2xl w-full max-w-sm p-5 space-y-4 fade-in shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-lg text-white">إعدادات الإدارة والنسخ</h3>
+                <button onclick="closeModal('backup-modal')" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- تغيير الرمز السري -->
+            <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2">
+                <label class="block text-xs font-bold text-slate-300">تغيير الرمز السري للإدارة</label>
+                <div class="flex gap-2">
+                    <input type="text" id="new-pin-input" inputmode="numeric" maxlength="8" placeholder="الرمز الجديد..." 
+                        class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white outline-none">
+                    <button onclick="updateAdminPin()" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-3 py-2 rounded-lg">
+                        تحديث
+                    </button>
+                </div>
+            </div>
+
+            <!-- تصدير واستيراد البيانات -->
+            <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2.5">
+                <label class="block text-xs font-bold text-slate-300">النسخ الاحتياطي للأسعار</label>
+                <p class="text-[11px] text-slate-400">يمكنك حفظ نسخة من جميع الأسعار في ملف أو استعادتها في أي وقت.</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="exportData()" class="bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 border border-blue-500/30 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-file-export"></i>
+                        <span>تصدير نسخة</span>
+                    </button>
+                    <label class="bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-file-import"></i>
+                        <span>استيراد نسخة</span>
+                        <input type="file" id="import-file" accept=".json" onchange="importData(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-800 text-white border border-slate-700 px-4 py-2.5 rounded-full shadow-2xl text-xs font-bold flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+        <span id="toast-msg">تمت العملية بنجاح</span>
+    </div>
+
+    <script>
+        // ==================== 1. تهيئة البيانات والذاكرة ====================
+        const STORAGE_KEY = 'alam_alhatif_items_v1';
+        const PIN_STORAGE_KEY = 'alam_alhatif_admin_pin';
+        
+        // بيانات افتراضية جاهزة عند تشغيل التطبيق لأول مرة
+        const defaultItems = [
+            // الشاشات
+            { id: 's1', category: 'screens', name: 'شاشة ايفون 11 (Incell)', price: '30,000 د.ع', note: 'جودة عالية + ضمان فحص' },
+            { id: 's2', category: 'screens', name: 'شاشة ايفون 13 برو ماكس (OLED)', price: '115,000 د.ع', note: 'ألوان وحساسية لمس ممتازة' },
+            { id: 's3', category: 'screens', name: 'شاشة سامسونج A54 (OLED)', price: '65,000 د.ع', note: 'دعم البصمة + إطار' },
+            { id: 's4', category: 'screens', name: 'شاشة ريدمي نوت 12 (Note 12)', price: '45,000 د.ع', note: 'أصلي وكالة' },
+            
+            // فلاتات الشحن
+            { id: 'c1', category: 'charging', name: 'فلاتة شحن سامسونج A12 / A21s', price: '10,000 د.ع', note: 'شحن سريع + مايك صافي' },
+            { id: 'c2', category: 'charging', name: 'فلاتة شحن ايفون 11', price: '20,000 د.ع', note: 'أصلي وكالة مع مايك' },
+            { id: 'c3', category: 'charging', name: 'فلاتة شحن ريدمي نوت 10 برو', price: '15,000 د.ع', note: 'تدعم الشحن التوربيني' },
+            { id: 'c4', category: 'charging', name: 'فلاتة شحن إنفينيكس Hot 11', price: '10,000 د.ع', note: 'شامل التركيب' },
+
+            // البوردات
+            { id: 'b1', category: 'boards', name: 'بورد سامسونج A32 (ذاكرة 128)', price: '75,000 د.ع', note: 'نظيف غير مصلح + مكفول' },
+            { id: 'b2', category: 'boards', name: 'بورد ايفون X (ذاكرة 64)', price: '85,000 د.ع', note: 'بدون آيكلود + فيس آي دي شغال' },
+            { id: 'b3', category: 'boards', name: 'بورد ريدمي 9A (ذاكرة 32)', price: '40,000 د.ع', note: 'مفحوص ومضمون' }
+        ];
+
+        let items = [];
+        let currentTab = 'home';
+        let isAdmin = false;
+        let itemToDeleteId = null;
+
+        // تحميل البيانات من الذاكرة المحلية
+        function loadData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    items = JSON.parse(saved);
+                } catch (e) {
+                    items = [...defaultItems];
+                }
+            } else {
+                items = [...defaultItems];
+                saveDataToStorage();
+            }
+        }
+
+        function saveDataToStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        }
+
+        // ==================== 2. التنقل بين الأقسام ====================
+        const tabMeta = {
+            screens: {
+                title: '📱 قائمة الشاشات',
+                subtitle: 'أسعار شاشات الآيفون والأندرويد المتوفرة',
+                addBtnText: 'إضافة شاشة جديدة',
+                icon: 'fa-mobile-screen',
+                color: 'text-blue-400',
+                bg: 'bg-blue-500/10'
+            },
+            charging: {
+                title: '🔌 قائمة فلاتات الشحن',
+                subtitle: 'قواعد وفلاتات الشحن الأصلية والتجارية',
+                addBtnText: 'إضافة فلاتة شحن جديدة',
+                icon: 'fa-plug-circle-bolt',
+                color: 'text-emerald-400',
+                bg: 'bg-emerald-500/10'
+            },
+            boards: {
+                title: '🎛️ قائمة البوردات',
+                subtitle: 'بوردات الأجهزة النظيفة والمضمونة',
+                addBtnText: 'إضافة بورد جديد',
+                icon: 'fa-microchip',
+                color: 'text-purple-400',
+                bg: 'bg-purple-500/10'
+            }
+        };
+
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // تحديث أزرار شريط التنقل السفلي
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-blue-400', 'bg-blue-500/10');
+                btn.classList.add('text-slate-400');
+            });
+            const activeBtn = document.getElementById(`nav-${tab}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('text-blue-400', 'bg-blue-500/10');
+            }
+
+            const homeSection = document.getElementById('tab-home');
+            const catalogSection = document.getElementById('tab-catalog');
+
+            if (tab === 'home') {
+                homeSection.classList.remove('hidden');
+                catalogSection.classList.add('hidden');
+            } else {
+                homeSection.classList.add('hidden');
+                catalogSection.classList.remove('hidden');
+                
+                // تحديث عناوين القسم
+                const meta = tabMeta[tab];
+                document.getElementById('catalog-title').innerText = meta.title;
+                document.getElementById('catalog-subtitle').innerText = meta.subtitle;
+                document.getElementById('add-item-btn-text').innerText = meta.addBtnText;
+                
+                clearSearch();
+                renderItems();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== 3. عرض والبحث في العناصر ====================
+        function renderItems() {
+            if (currentTab === 'home') return;
+
+            const searchInput = document.getElementById('search-input');
+            const query = searchInput.value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clear-search-btn');
+            
+            if (query.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            // تصفية حسب القسم والبحث
+            const filtered = items.filter(item => {
+                const matchCat = item.category === currentTab;
+                const matchQuery = item.name.toLowerCase().includes(query) || 
+                                   (item.note && item.note.toLowerCase().includes(query));
+                return matchCat && matchQuery;
+            });
+
+            // تحديث العداد
+            document.getElementById('items-count-badge').innerText = `${filtered.length} قطعة`;
+
+            const listContainer = document.getElementById('items-list');
+            const emptyState = document.getElementById('empty-state');
+            listContainer.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            const meta = tabMeta[currentTab];
+
+            filtered.forEach(item => {
+                const whatsappMsg = encodeURIComponent(`مرحباً مركز عالم الهاتف، أود الاستفسار عن توفر القطعة التالية:\n- ${item.name}\n- السعر المعروض: ${item.price}`);
+                
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl p-4 flex flex-col gap-3 transition hover:border-slate-700';
+                
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl ${meta.bg} ${meta.color} flex items-center justify-center text-lg shrink-0 mt-0.5">
+                                <i class="fa-solid ${meta.icon}"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-base text-white leading-snug">${escapeHtml(item.name)}</h4>
+                                ${item.note ? `<p class="text-xs text-slate-400 mt-1 flex items-center gap-1"><i class="fa-solid fa-circle-info text-slate-500 text-[10px]"></i> ${escapeHtml(item.note)}</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-extrabold text-sm px-3 py-1.5 rounded-xl shrink-0">
+                            ${escapeHtml(item.price)}
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
+                        <a href="https://wa.me/9647781310390?text=${whatsappMsg}" target="_blank" 
+                           class="text-xs text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1.5 py-1">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>طلب / استفسار عبر واتساب</span>
+                        </a>
+
+                        ${isAdmin ? `
+                            <div class="flex items-center gap-2">
+                                <button onclick="openItemModal('${item.id}')" class="bg-blue-500/15 hover:bg-blue-500/25 text-blue-400 px-2.5 py-1 rounded-lg text-xs font-bold transition">
+                                    <i class="fa-solid fa-pen-to-square ml-1"></i>تعديل
+                                </button>
+                                <button onclick="askDelete('${item.id}')" class="bg-red-500/15 hover:bg-red-500/25 text-red-400 px-2.5 py-1 rounded-lg text-xs font-bold transition">
+                                    <i class="fa-solid fa-trash ml-1"></i>حذف
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderItems();
+        }
+
+        // ==================== 4. نظام الإدارة (إضافة، تعديل، حذف) ====================
+        function getAdminPin() {
+            return localStorage.getItem(PIN_STORAGE_KEY) || '1234';
+        }
+
+        function openAdminModal() {
+            if (isAdmin) {
+                openBackupModal();
+                return;
+            }
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('pin-error').classList.add('hidden');
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        }
+
+        function verifyAdminPin() {
+            const entered = document.getElementById('admin-pin-input').value.trim();
+            if (entered === getAdminPin()) {
+                isAdmin = true;
+                closeModal('admin-login-modal');
+                updateAdminUI();
+                showToast('تم تفعيل وضع الإدارة بنجاح');
+            } else {
+                document.getElementById('pin-error').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            updateAdminUI();
+            showToast('تم الخروج من وضع الإدارة');
+        }
+
+        function updateAdminUI() {
+            const banner = document.getElementById('admin-banner');
+            const addBtn = document.getElementById('add-item-btn');
+            const lockIcon = document.getElementById('admin-lock-icon');
+            const toggleBtn = document.getElementById('admin-toggle-btn');
+
+            if (isAdmin) {
+                banner.classList.remove('hidden');
+                addBtn.classList.remove('hidden');
+                lockIcon.className = 'fa-solid fa-unlock text-amber-400';
+                toggleBtn.classList.add('border-amber-500/50', 'bg-amber-500/10');
+            } else {
+                banner.classList.add('hidden');
+                addBtn.classList.add('hidden');
+                lockIcon.className = 'fa-solid fa-lock';
+                toggleBtn.classList.remove('border-amber-500/50', 'bg-amber-500/10');
+            }
+            renderItems();
+        }
+
+        function openItemModal(editId = null) {
+            const modal = document.getElementById('item-form-modal');
+            const titleEl = document.getElementById('item-modal-title');
+            const idInput = document.getElementById('edit-item-id');
+            const catSelect = document.getElementById('item-category');
+            const nameInput = document.getElementById('item-name');
+            const priceInput = document.getElementById('item-price');
+            const noteInput = document.getElementById('item-note');
+
+            if (editId) {
+                const item = items.find(i => i.id === editId);
+                if (!item) return;
+                titleEl.innerText = 'تعديل تفاصيل القطعة';
+                idInput.value = item.id;
+                catSelect.value = item.category;
+                nameInput.value = item.name;
+                priceInput.value = item.price;
+                noteInput.value = item.note || '';
+            } else {
+                titleEl.innerText = 'إضافة قطعة جديدة';
+                idInput.value = '';
+                catSelect.value = currentTab !== 'home' ? currentTab : 'screens';
+                nameInput.value = '';
+                priceInput.value = '';
+                noteInput.value = '';
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => nameInput.focus(), 100);
+        }
+
+        function saveItem() {
+            const id = document.getElementById('edit-item-id').value;
+            const category = document.getElementById('item-category').value;
+            const name = document.getElementById('item-name').value.trim();
+            const price = document.getElementById('item-price').value.trim();
+            const note = document.getElementById('item-note').value.trim();
+
+            if (!name || !price) {
+                showToast('يرجى إدخال اسم القطعة والسعر', true);
+                return;
+            }
+
+            if (id) {
+                // تعديل
+                const index = items.findIndex(i => i.id === id);
+                if (index !== -1) {
+                    items[index] = { id, category, name, price, note };
+                    showToast('تم تعديل القطعة بنجاح');
+                }
+            } else {
+                // إضافة جديدة
+                const newItem = {
+                    id: 'item_' + Date.now(),
+                    category,
+                    name,
+                    price,
+                    note
+                };
+                items.unshift(newItem);
+                showToast('تمت إضافة القطعة للقائمة');
+            }
+
+            saveDataToStorage();
+            closeModal('item-form-modal');
+            
+            if (currentTab !== category) {
+                switchTab(category);
+            } else {
+                renderItems();
+            }
+        }
+
+        function askDelete(id) {
+            itemToDeleteId = id;
+            document.getElementById('delete-confirm-modal').classList.remove('hidden');
+        }
+
+        function confirmDelete() {
+            if (!itemToDeleteId) return;
+            items = items.filter(i => i.id !== itemToDeleteId);
+            saveDataToStorage();
+            itemToDeleteId = null;
+            closeModal('delete-confirm-modal');
+            renderItems();
+            showToast('تم حذف القطعة');
+        }
+
+        // ==================== 5. النسخ الاحتياطي وتغيير الرمز ====================
+        function openBackupModal() {
+            document.getElementById('new-pin-input').value = '';
+            document.getElementById('backup-modal').classList.remove('hidden');
+        }
+
+        function updateAdminPin() {
+            const newPin = document.getElementById('new-pin-input').value.trim();
+            if (newPin.length < 4) {
+                showToast('يجب أن يتكون الرمز من 4 أرقام على الأقل', true);
+                return;
+            }
+            localStorage.setItem(PIN_STORAGE_KEY, newPin);
+            document.getElementById('new-pin-input').value = '';
+            showToast('تم تحديث الرمز السري بنجاح');
+        }
+
+        function exportData() {
+            const dataStr = JSON.stringify(items, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `نسخة_مركز_عالم_الهاتف_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم تحميل ملف النسخة الاحتياطية');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        items = imported;
+                        saveDataToStorage();
+                        renderItems();
+                        closeModal('backup-modal');
+                        showToast('تم استيراد البيانات بنجاح');
+                    } else {
+                        showToast('صيغة الملف غير صالحة', true);
+                    }
+                } catch (err) {
+                    showToast('حدث خطأ أثناء قراءة الملف', true);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // ==================== 6. أدوات مساعدة وحالة الدوام ====================
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function copyText(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`تم نسخ الرقم: ${text}`);
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const msg = document.getElementById('toast-msg');
+
+            msg.innerText = message;
+            icon.className = isError 
+                ? 'fa-solid fa-circle-exclamation text-red-400 text-sm' 
+                : 'fa-solid fa-circle-check text-emerald-400 text-sm';
+
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-2');
+            }, 2600);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // التحقق التلقائي من أوقات الدوام الحالية للمركز
+        function checkWorkingHours() {
+            const now = new Date();
+            const hour = now.getHours();
+            // الفترات: 8-12 صباحاً | 14-18 (2-6 ظهراً) | 20-23 (8-11 ليلاً)
+            const isOpen = (hour >= 8 && hour < 12) || 
+                           (hour >= 14 && hour < 18) || 
+                           (hour >= 20 && hour < 23);
+
+            const badge = document.getElementById('open-badge');
+            const dot = document.getElementById('status-dot');
+
+            if (isOpen) {
+                badge.innerText = 'مفتوح الآن';
+                badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse';
+            } else {
+                badge.innerText = 'مغلق حالياً';
+                badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30';
+                dot.className = 'w-2 h-2 rounded-full bg-rose-500 inline-block';
+            }
+        }
+
+        // ==================== 7. تهيئة PWA للتثبيت على الأندرويد ====================
+        function setupPWA() {
+            const manifest = {
+                name: "مركز عالم الهاتف",
+                short_name: "عالم الهاتف",
+                description: "أسعار الشاشات وفلاتات الشحن والبوردات - مركز عالم الهاتف",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#090d16",
+                theme_color: "#0f172a",
+                icons: [
+                    {
+                        src: "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#2563eb"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="260">📱</text></svg>'),
+                        sizes: "512x512",
+                        type: "image/svg+xml"
+                    }
+                ]
+            };
+            const stringManifest = JSON.stringify(manifest);
+            const blob = new Blob([stringManifest], {type: 'application/json'});
+            const manifestURL = URL.createObjectURL(blob);
+            document.getElementById('pwa-manifest').setAttribute('href', manifestURL);
+
+            let deferredPrompt;
+            const installBtn = document.getElementById('install-btn');
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                installBtn.classList.remove('hidden');
+            });
+
+            installBtn.addEventListener('click', async () => {
+                if (!deferredPrompt) return;
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    installBtn.classList.add('hidden');
+                }
+                deferredPrompt = null;
+            });
+        }
+
+        // دعم زر Enter في نافذة الدخول
+        document.getElementById('admin-pin-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') verifyAdminPin();
+        });
+
+        // بدء تشغيل التطبيق
+        window.onload = function() {
+            loadData();
+            checkWorkingHours();
+            setupPWA();
+            setInterval(checkWorkingHours, 60000);
+        };
+    </script>
+</body>
+</html>
