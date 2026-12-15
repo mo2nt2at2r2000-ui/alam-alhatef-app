@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مركز عالم الهاتف | للصيانة والإكسسوارات</title>
+    <meta name="theme-color" content="#1e1b18">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo & Tajawal for Luxury Arabic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            300: '#ebd299',
+                            400: '#dfc07c',
+                            500: '#c5a059',
+                            600: '#a6823e',
+                            700: '#82632b',
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f7f3eb',
+                            200: '#ede5d5',
+                            300: '#dfd2b8',
+                        },
+                        darkbg: {
+                            800: '#26221e',
+                            900: '#1a1714',
+                            950: '#12100e',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2.5s infinite',
+                        'scanline': 'scanline 3s linear infinite',
+                        'circuit-flow': 'circuitFlow 4s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 12px rgba(197, 160, 89, 0.3)' },
+                            '50%': { boxShadow: '0 0 24px rgba(197, 160, 89, 0.7)' },
+                        },
+                        scanline: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(200%)' },
+                        },
+                        circuitFlow: {
+                            '0%': { strokeDashoffset: '100' },
+                            '100%': { strokeDashoffset: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f7f3eb;
+            color: #1a1714;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ede5d5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5a059;
+            border-radius: 10px;
+        }
+
+        /* Gold Gradient Text & Borders */
+        .gold-gradient {
+            background: linear-gradient(135deg, #dfc07c 0%, #c5a059 50%, #9c7938 100%);
+        }
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #ebd299 0%, #c5a059 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Circuit Background Pattern */
+        .circuit-pattern {
+            background-image: radial-gradient(rgba(197, 160, 89, 0.15) 1.5px, transparent 1.5px), radial-gradient(rgba(197, 160, 89, 0.1) 1.5px, #f7f3eb 1.5px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Animated SVG Electronics Styles */
+        .screen-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .screen-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.6), transparent);
+            transform: skewX(-25deg);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            100% { left: 200%; }
+        }
+
+        /* Smooth transitions */
+        .tab-active {
+            background: linear-gradient(135deg, #26221e 0%, #1a1714 100%);
+            color: #ebd299;
+            border-color: #c5a059;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -5px rgba(26, 23, 20, 0.35);
+        }
+    </style>
+</head>
+<body class="circuit-pattern min-h-screen flex flex-col">
+
+    <!-- ========================================== -->
+    <!-- 1. شاشة البداية (SPLASH SCREEN)            -->
+    <!-- ========================================== -->
+    <div id="splash-screen" class="fixed inset-0 z-50 bg-cream-100 flex flex-col items-center justify-between p-4 transition-opacity duration-700">
+        <!-- Decorative Top Circuit -->
+        <div class="w-full flex justify-between items-center opacity-60 px-2 pt-2">
+            <span class="text-xs font-bold text-gold-700 tracking-wider">PHONE WORLD CENTER</span>
+            <span class="text-xs font-bold text-gold-700">البصرة - شط العرب</span>
+        </div>
+
+        <!-- Main Welcome Image Container (Matches 1000540118.png) -->
+        <div class="relative w-full max-w-sm flex-1 my-3 rounded-3xl overflow-hidden shadow-2xl border-2 border-gold-500/40 bg-cream-50 flex flex-col items-center justify-center">
+            <img id="splash-img" src="1000540118.png" onerror="handleImageFallback(this, 'splash')" alt="مركز عالم الهاتف" class="w-full h-full object-cover object-center">
+            
+            <!-- Subtle overlay gradient at bottom for button visibility -->
+            <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-darkbg-950/90 via-darkbg-950/40 to-transparent flex flex-col justify-end p-5">
+                <p class="text-cream-100 text-center text-sm font-semibold mb-2">أهلاً بكم في مركز عالم الهاتف للصيانة والتقنية</p>
+                <!-- Progress Bar -->
+                <div class="w-full bg-darkbg-800/80 h-2 rounded-full overflow-hidden mb-3 border border-gold-500/30">
+                    <div id="splash-progress" class="gold-gradient h-full w-0 transition-all duration-100 ease-linear"></div>
+                </div>
+                <button onclick="enterApp()" class="w-full py-2.5 rounded-xl gold-gradient text-darkbg-950 font-extrabold text-base shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-2">
+                    <span>دخول إلى المركز</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. شاشة الخروج / الوداع (EXIT SCREEN)      -->
+    <!-- ========================================== -->
+    <div id="exit-screen" class="fixed inset-0 z-50 bg-darkbg-950/95 backdrop-blur-md hidden flex-col items-center justify-center p-4 transition-all duration-300">
+        <div class="relative w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl border-2 border-gold-500 bg-cream-100 flex flex-col">
+            <!-- Image Container -->
+            <div class="relative h-[58vh] w-full overflow-hidden">
+                <img id="exit-img" src="1000540118.png" onerror="handleImageFallback(this, 'exit')" alt="وداعاً - مركز عالم الهاتف" class="w-full h-full object-cover object-top">
+                <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-cream-100 to-transparent"></div>
+            </div>
+
+            <!-- Exit Prompt Box -->
+            <div class="p-5 text-center bg-cream-100 -mt-4 relative z-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-gold-500/40 text-gold-700 text-xs font-bold mb-2">
+                    <i class="fa-solid fa-circle-exclamation animate-pulse"></i>
+                    <span>تأكيد الخروج</span>
+                </div>
+                <h3 class="text-lg font-black text-darkbg-900 mb-1">اضغط مرة أخرى للخروج من التطبيق</h3>
+                <p class="text-xs text-darkbg-800/80 mb-4 leading-relaxed">شكراً لزيارتكم مركز عالم الهاتف، نتشرف بخدمتكم دائماً.</p>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="confirmFinalExit()" class="py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-md active:scale-95 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>خروج نهائي</span>
+                    </button>
+                    <button onclick="cancelExit()" class="py-3 px-4 rounded-xl gold-gradient text-darkbg-950 font-extrabold text-sm shadow-md active:scale-95 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>البقاء في التطبيق</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 3. الشريط العلوي (HEADER / NAVBAR)         -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-30 bg-darkbg-900 text-cream-50 shadow-xl border-b-2 border-gold-500/60">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Brand & Logo -->
+            <div class="flex items-center gap-3">
+                <!-- Inline SVG Logo -->
+                <div class="w-11 h-11 rounded-2xl bg-darkbg-800 border border-gold-400/50 p-1.5 flex items-center justify-center shadow-inner animate-pulse-glow">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <defs>
+                            <linearGradient id="goldGradHeader" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ebd299"/>
+                                <stop offset="50%" stop-color="#c5a059"/>
+                                <stop offset="100%" stop-color="#82632b"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Globe Lines -->
+                        <circle cx="42" cy="52" r="32" fill="none" stroke="url(#goldGradHeader)" stroke-width="3.5"/>
+                        <ellipse cx="42" cy="52" rx="16" ry="32" fill="none" stroke="url(#goldGradHeader)" stroke-width="2.5"/>
+                        <line x1="10" y1="52" x2="74" y2="52" stroke="url(#goldGradHeader)" stroke-width="2.5"/>
+                        <path d="M16 35 Q42 42 68 35" fill="none" stroke="url(#goldGradHeader)" stroke-width="2.2"/>
+                        <path d="M16 69 Q42 62 68 69" fill="none" stroke="url(#goldGradHeader)" stroke-width="2.2"/>
+                        <!-- Tilted Smartphone -->
+                        <g transform="rotate(18 65 48)">
+                            <rect x="46" y="14" width="38" height="68" rx="7" fill="#1a1714" stroke="url(#goldGradHeader)" stroke-width="4"/>
+                            <line x1="60" y1="20" x2="70" y2="20" stroke="url(#goldGradHeader)" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="65" cy="75" r="2.8" fill="url(#goldGradHeader)"/>
+                            <path d="M53 32 L77 56" stroke="url(#goldGradHeader)" stroke-width="2" opacity="0.7"/>
+                        </g>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black gold-text-gradient leading-tight">📱 مركز عالم الهاتف</h1>
+                    <p class="text-[11px] text-cream-300/80 font-medium">للصيانة الاحترافية وقطع الغيار والإكسسوارات</p>
+                </div>
+            </div>
+
+            <!-- Action Controls (Install, Admin, Exit) -->
+            <div class="flex items-center gap-2">
+                <!-- Install App Button -->
+                <button id="install-btn" onclick="openInstallModal()" title="تثبيت التطبيق" class="p-2.5 rounded-xl bg-darkbg-800 hover:bg-darkbg-700 border border-gold-500/40 text-gold-300 transition active:scale-95 flex items-center gap-1.5 text-xs font-bold">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden sm:inline">تثبيت التطبيق</span>
+                </button>
+
+                <!-- Developer Mode Button -->
+                <button id="dev-toggle-btn" onclick="handleDevButtonClick()" title="وضع المطور" class="p-2.5 rounded-xl bg-darkbg-800 hover:bg-darkbg-700 border border-gold-500/40 text-gold-400 transition active:scale-95 relative">
+                    <i id="dev-lock-icon" class="fa-solid fa-lock"></i>
+                    <span id="dev-active-dot" class="hidden absolute -top-1 -right-1 w-3 h-3 bg-emerald-500 rounded-full border-2 border-darkbg-900"></span>
+                </button>
+
+                <!-- Exit App Button -->
+                <button onclick="triggerExitScreen()" title="خروج من التطبيق" class="p-2.5 rounded-xl bg-red-950/60 hover:bg-red-900/80 border border-red-500/40 text-red-300 transition active:scale-95 flex items-center gap-1 text-xs font-bold">
+                    <i class="fa-solid fa-power-off"></i>
+                    <span class="hidden sm:inline">خروج</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 4. المحتوى الرئيسي (MAIN CONTENT)          -->
+    <!-- ========================================== -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 space-y-6">
+
+        <!-- شريط تنبيه وضع المطور (يظهر فقط عند تفعيل وضع المطور) -->
+        <div id="dev-banner" class="hidden bg-emerald-950 text-emerald-100 border-2 border-emerald-500/60 rounded-2xl p-4 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-800/80 flex items-center justify-center text-emerald-300 text-lg">
+                    <i class="fa-solid fa-user-gear"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm text-emerald-300">وضع المطور مُفعّل الآن</h4>
+                    <p class="text-xs text-emerald-100/80">يمكنك إضافة منتجات جديدة أو تعديل الأسعار والصور وحذف العناصر.</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                <button onclick="exportDataJSON()" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-xs font-bold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-file-export"></i> تصدير نسخة
+                </button>
+                <label class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition">
+                    <i class="fa-solid fa-file-import"></i> استيراد
+                    <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden">
+                </label>
+                <button onclick="logoutDevMode()" class="px-3 py-1.5 rounded-lg bg-red-600/80 hover:bg-red-600 text-white text-xs font-bold transition">
+                    إغلاق الوضع
+                </button>
+            </div>
+        </div>
+
+        <!-- بطاقة الترحيب والخدمات الرئيسية -->
+        <section class="bg-cream-50 rounded-3xl p-5 sm:p-6 shadow-md border border-gold-500/30 relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b border-cream-300 pb-4">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-700 text-xs font-extrabold mb-1">خدماتنا المتكاملة</span>
+                    <h2 class="text-xl font-black text-darkbg-900">كل ما يحتاجه هاتفك في مكان واحد</h2>
+                </div>
+                <!-- Live Store Status Badge -->
+                <div id="store-status-badge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-darkbg-900 text-cream-50 text-xs font-bold shadow">
+                    <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span id="status-text">جاري التحقق من حالة المحل...</span>
+                </div>
+            </div>
+
+            <!-- قائمة الخدمات الخمس المطلوبة -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-cream-100/90 border border-gold-500/25 hover:border-gold-500 transition shadow-sm">
+                    <div class="w-11 h-11 rounded-xl gold-gradient text-darkbg-950 flex items-center justify-center text-xl shadow shrink-0">🔧</div>
+                    <div>
+                        <h3 class="font-extrabold text-sm text-darkbg-900">صيانة (آيفون وأندرويد)</h3>
+                        <p class="text-[11px] text-darkbg-800/75">صيانة فورية هاردوير وسوفتوير بأحدث الأجهزة</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-cream-100/90 border border-gold-500/25 hover:border-gold-500 transition shadow-sm">
+                    <div class="w-11 h-11 rounded-xl gold-gradient text-darkbg-950 flex items-center justify-center text-xl shadow shrink-0">📺</div>
+                    <div>
+                        <h3 class="font-extrabold text-sm text-darkbg-900">صيانة شاشات التلفاز</h3>
+                        <p class="text-[11px] text-darkbg-800/75">تصليح كافة أعطال الشاشات الذكية والـ LED</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-cream-100/90 border border-gold-500/25 hover:border-gold-500 transition shadow-sm">
+                    <div class="w-11 h-11 rounded-xl gold-gradient text-darkbg-950 flex items-center justify-center text-xl shadow shrink-0">🎧</div>
+                    <div>
+                        <h3 class="font-extrabold text-sm text-darkbg-900">جميع إكسسوارات الهاتف</h3>
+                        <p class="text-[11px] text-darkbg-800/75">شواحن أصلية، سماعات، كفرات وحماية شاشة</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-cream-100/90 border border-gold-500/25 hover:border-gold-500 transition shadow-sm">
+                    <div class="w-11 h-11 rounded-xl gold-gradient text-darkbg-950 flex items-center justify-center text-xl shadow shrink-0">📶</div>
+                    <div>
+                        <h3 class="font-extrabold text-sm text-darkbg-900">خطوط (آسيا وأثير) + رصيد</h3>
+                        <p class="text-[11px] text-darkbg-800/75">تفعيل خطوط جديدة وتعبئة رصيد فوري</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-cream-100/90 border border-gold-500/25 hover:border-gold-500 transition shadow-sm sm:col-span-2 lg:col-span-2">
+                    <div class="w-11 h-11 rounded-xl gold-gradient text-darkbg-950 flex items-center justify-center text-xl shadow shrink-0">🎮</div>
+                    <div>
+                        <h3 class="font-extrabold text-sm text-darkbg-900">شحن جميع الألعاب</h3>
+                        <p class="text-[11px] text-darkbg-800/75">شدات ببجي، جواهر فري فاير، بطاقات ستور وبلايستيشن</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بطاقة الموقع والتواصل + أوقات الدوام -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- الموقع والتواصل المباشر -->
+            <div class="bg-darkbg-900 text-cream-50 rounded-3xl p-5 shadow-lg border border-gold-500/40 flex flex-col justify-between space-y-4">
+                <div>
+                    <div class="flex items-center gap-2 text-gold-400 font-extrabold text-base mb-3">
+                        <i class="fa-solid fa-location-dot text-lg"></i>
+                        <h3>العنوان والتواصل المباشر</h3>
+                    </div>
+                    <div class="bg-darkbg-800/90 p-3.5 rounded-2xl border border-gold-500/20 mb-3">
+                        <p class="text-xs text-gold-300 font-bold mb-1">📍 موقع المركز:</p>
+                        <p class="text-sm font-extrabold text-cream-50">البصرة / شط العرب / الزريجي</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <!-- زر واتساب مباشر -->
+                    <a href="https://wa.me/9647781310390" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <div class="text-right">
+                            <span class="block text-[10px] opacity-90 font-normal">مراسلة واتساب</span>
+                            <span dir="ltr">07781310390</span>
+                        </div>
+                    </a>
+
+                    <!-- زر اتصال مباشر -->
+                    <a href="tel:07747226712" class="py-3 px-4 rounded-2xl gold-gradient text-darkbg-950 font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone-volume text-base"></i>
+                        <div class="text-right">
+                            <span class="block text-[10px] opacity-80 font-bold">اتصال مباشر</span>
+                            <span dir="ltr">07747226712</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- أوقات الدوام الرسمي -->
+            <div class="bg-cream-50 rounded-3xl p-5 shadow-md border border-gold-500/30 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2 text-darkbg-900 font-extrabold text-base">
+                            <i class="fa-regular fa-clock text-gold-600 text-lg"></i>
+                            <h3>أوقات الدوام الرسمي</h3>
+                        </div>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cream-200 text-darkbg-800">يومياً</span>
+                    </div>
+
+                    <ul class="space-y-2.5 text-xs sm:text-sm">
+                        <li class="flex items-center justify-between p-2.5 rounded-xl bg-cream-100 border border-cream-300">
+                            <span class="font-bold text-darkbg-800 flex items-center gap-2">
+                                <i class="fa-solid fa-sun text-amber-500"></i> الفترة الصباحية
+                            </span>
+                            <span class="font-extrabold text-gold-700">8:00 ص — 12:00 ظ</span>
+                        </li>
+                        <li class="flex items-center justify-between p-2.5 rounded-xl bg-cream-100 border border-cream-300">
+                            <span class="font-bold text-darkbg-800 flex items-center gap-2">
+                                <i class="fa-solid fa-cloud-sun text-orange-500"></i> الفترة المسائية
+                            </span>
+                            <span class="font-extrabold text-gold-700">2:00 ظ — 6:00 م</span>
+                        </li>
+                        <li class="flex items-center justify-between p-2.5 rounded-xl bg-cream-100 border border-cream-300">
+                            <span class="font-bold text-darkbg-800 flex items-center gap-2">
+                                <i class="fa-solid fa-moon text-indigo-600"></i> الفترة الليلية
+                            </span>
+                            <span class="font-extrabold text-gold-700">8:00 م — 11:00 ل</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 5. الأقسام الثلاثة المتحركة (ANIMATED TABS) -->
+        <!-- ========================================== -->
+        <section id="catalog-section" class="space-y-5 pt-2">
+            <div class="text-center">
+                <span class="inline-block px-3 py-1 rounded-full bg-darkbg-900 text-gold-300 text-xs font-bold mb-1">دليل الأسعار وقطع الغيار</span>
+                <h2 class="text-2xl font-black text-darkbg-900">تصفح أقسام الصيانة والقطع</h2>
+            </div>
+
+            <!-- بطاقات اختيار الأقسام الثلاثة مع رسوم متحركة احترافية -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                
+                <!-- القسم 1: أسعار الشاشة -->
+                <button onclick="switchCategory('screens')" id="tab-screens" class="tab-active group rounded-3xl p-3 sm:p-5 bg-cream-50 border-2 border-gold-500/30 transition-all duration-300 flex flex-col items-center text-center shadow-sm hover:border-gold-500">
+                    <!-- Animated Screen SVG -->
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 mb-2 rounded-2xl bg-gold-500/15 flex items-center justify-center relative overflow-hidden screen-shimmer">
+                        <svg viewBox="0 0 64 64" class="w-10 h-10 sm:w-12 sm:h-12 animate-float">
+                            <rect x="16" y="6" width="32" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/>
+                            <rect x="20" y="12" width="24" height="38" rx="2" fill="currentColor" opacity="0.2"/>
+                            <path d="M24 38 L32 24 L38 32 L42 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="32" cy="54" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <span class="font-black text-xs sm:text-base leading-tight">قسم أسعار الشاشة</span>
+                    <span id="count-screens" class="text-[10px] sm:text-xs opacity-75 mt-1 font-semibold">0 منتج</span>
+                </button>
+
+                <!-- القسم 2: أسعار الفلاتة -->
+                <button onclick="switchCategory('flex')" id="tab-flex" class="group rounded-3xl p-3 sm:p-5 bg-cream-50 border-2 border-gold-500/30 text-darkbg-900 transition-all duration-300 flex flex-col items-center text-center shadow-sm hover:border-gold-500">
+                    <!-- Animated Flex Cable SVG -->
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 mb-2 rounded-2xl bg-gold-500/15 flex items-center justify-center relative overflow-hidden">
+                        <svg viewBox="0 0 64 64" class="w-10 h-10 sm:w-12 sm:h-12 animate-float" style="animation-delay: 0.4s;">
+                            <path d="M14 14 H30 V32 H48 V50" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
+                            <path d="M14 14 H30 V32 H48 V50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4" class="animate-circuit-flow"/>
+                            <rect x="8" y="8" width="12" height="12" rx="2" fill="currentColor"/>
+                            <rect x="42" y="44" width="14" height="12" rx="2" fill="currentColor"/>
+                            <circle cx="30" cy="32" r="3" fill="#c5a059"/>
+                        </svg>
+                    </div>
+                    <span class="font-black text-xs sm:text-base leading-tight">قسم أسعار الفلاتة</span>
+                    <span id="count-flex" class="text-[10px] sm:text-xs opacity-75 mt-1 font-semibold">0 منتج</span>
+                </button>
+
+                <!-- القسم 3: أسعار البورد -->
+                <button onclick="switchCategory('boards')" id="tab-boards" class="group rounded-3xl p-3 sm:p-5 bg-cream-50 border-2 border-gold-500/30 text-darkbg-900 transition-all duration-300 flex flex-col items-center text-center shadow-sm hover:border-gold-500">
+                    <!-- Animated Motherboard SVG -->
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 mb-2 rounded-2xl bg-gold-500/15 flex items-center justify-center relative overflow-hidden">
+                        <svg viewBox="0 0 64 64" class="w-10 h-10 sm:w-12 sm:h-12 animate-float" style="animation-delay: 0.8s;">
+                            <rect x="10" y="10" width="44" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/>
+                            <rect x="22" y="22" width="20" height="20" rx="3" fill="currentColor" opacity="0.25" stroke="currentColor" stroke-width="2.5"/>
+                            <!-- CPU Pins -->
+                            <line x1="26" y1="16" x2="26" y2="22" stroke="currentColor" stroke-width="2.5"/>
+                            <line x1="38" y1="16" x2="38" y2="22" stroke="currentColor" stroke-width="2.5"/>
+                            <line x1="26" y1="42" x2="26" y2="48" stroke="currentColor" stroke-width="2.5"/>
+                            <line x1="38" y1="42" x2="38" y2="48" stroke="currentColor" stroke-width="2.5"/>
+                            <line x1="16" y1="26" x2="22" y2="26" stroke="currentColor" stroke-width="2.5"/>
+                            <line x1="16" y1="38" x2="22" y2="38" stroke="currentColor" stroke-width="2.5"/>
+                            <line x1="42" y1="26" x2="48" y2="26" stroke="currentColor" stroke-width="2.5"/>
+                            <line x1="42" y1="38" x2="48" y2="38" stroke="currentColor" stroke-width="2.5"/>
+                            <circle cx="32" cy="32" r="4" fill="#c5a059"/>
+                        </svg>
+                    </div>
+                    <span class="font-black text-xs sm:text-base leading-tight">قسم أسعار البورد</span>
+                    <span id="count-boards" class="text-[10px] sm:text-xs opacity-75 mt-1 font-semibold">0 منتج</span>
+                </button>
+            </div>
+
+            <!-- شريط البحث وزر الإضافة للمطور -->
+            <div class="flex flex-col sm:flex-row gap-3 items-center justify-between bg-cream-50 p-3.5 rounded-2xl border border-gold-500/30 shadow-sm">
+                <div class="relative w-full sm:flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-gold-600"></i>
+                    <input type="text" id="search-input" oninput="renderProducts()" placeholder="ابحث عن موديل الجهاز (مثلاً: iPhone 13, Samsung A54...)" class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-cream-100 border border-cream-300 focus:border-gold-500 focus:outline-none text-sm font-semibold">
+                </div>
+
+                <!-- زر إضافة منتج (يظهر فقط في وضع المطور) -->
+                <button id="add-product-btn" onclick="openProductModal()" class="hidden w-full sm:w-auto px-5 py-2.5 rounded-xl gold-gradient text-darkbg-950 font-black text-sm shadow-md hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-2 shrink-0">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>إضافة منتج جديد</span>
+                </button>
+            </div>
+
+            <!-- شبكة عرض المنتجات -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- يتم تعبئة البطاقات عبر JavaScript -->
+            </div>
+
+            <!-- رسالة عند عدم وجود منتجات -->
+            <div id="empty-state" class="hidden text-center py-12 bg-cream-50 rounded-3xl border border-dashed border-gold-500/40">
+                <i class="fa-solid fa-box-open text-4xl text-gold-500/60 mb-3"></i>
+                <h4 class="font-bold text-darkbg-900">لا توجد منتجات مطابقة للبحث في هذا القسم</h4>
+                <p class="text-xs text-darkbg-800/70 mt-1">جرب البحث بكلمة أخرى أو تواصل معنا عبر الواتساب للاستفسار.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 6. التذييل (FOOTER)                        -->
+    <!-- ========================================== -->
+    <footer class="bg-darkbg-950 text-cream-200 py-6 px-4 mt-10 border-t-2 border-gold-500/50 text-center">
+        <div class="max-w-4xl mx-auto space-y-2">
+            <p class="font-black text-base gold-text-gradient">مركز عالم الهاتف - البصرة / شط العرب / الزريجي</p>
+            <p class="text-xs text-cream-300/70">جميع الحقوق محفوظة &copy; <span id="current-year"></span> — صيانة، قطع غيار، وإكسسوارات أصلية</p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 7. النوافذ المنبثقة (MODALS)               -->
+    <!-- ========================================== -->
+
+    <!-- أ) نافذة تسجيل دخول المطور (Password Modal) -->
+    <div id="dev-login-modal" class="fixed inset-0 z-50 bg-darkbg-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-cream-50 w-full max-w-sm rounded-3xl p-6 shadow-2xl border-2 border-gold-500">
+            <div class="text-center mb-4">
+                <div class="w-12 h-12 rounded-2xl gold-gradient text-darkbg-950 mx-auto flex items-center justify-center text-xl mb-2 shadow">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-lg font-black text-darkbg-900">دخول لوحة تحكم المطور</h3>
+                <p class="text-xs text-darkbg-800/75 mt-1">أدخل رمز المرور لإضافة وتعديل الأسعار والصور<br><span class="text-gold-700 font-bold">(الرمز الافتراضي: 1234)</span></p>
+            </div>
+            <input type="password" id="dev-password-input" placeholder="••••" class="w-full text-center tracking-widest text-xl font-black py-3 rounded-xl bg-cream-100 border border-cream-300 focus:border-gold-500 focus:outline-none mb-4">
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="closeModal('dev-login-modal')" class="py-2.5 rounded-xl bg-cream-200 text-darkbg-900 font-bold text-sm">إلغاء</button>
+                <button onclick="verifyDevPassword()" class="py-2.5 rounded-xl gold-gradient text-darkbg-950 font-black text-sm shadow">دخول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ب) نافذة إضافة / تعديل منتج (Add/Edit Product Modal) -->
+    <div id="product-modal" class="fixed inset-0 z-50 bg-darkbg-950/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cream-50 w-full max-w-md rounded-3xl p-6 shadow-2xl border-2 border-gold-500 my-auto">
+            <div class="flex items-center justify-between border-b border-cream-300 pb-3 mb-4">
+                <h3 id="modal-title" class="text-lg font-black text-darkbg-900">إضافة منتج جديد</h3>
+                <button onclick="closeModal('product-modal')" class="w-8 h-8 rounded-full bg-cream-200 flex items-center justify-center text-darkbg-900">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="product-form" onsubmit="saveProduct(event)" class="space-y-3.5">
+                <input type="hidden" id="prod-id">
+
+                <div>
+                    <label class="block text-xs font-extrabold text-darkbg-900 mb-1">القسم</label>
+                    <select id="prod-category" required class="w-full p-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm font-bold focus:border-gold-500 focus:outline-none">
+                        <option value="screens">قسم أسعار الشاشة</option>
+                        <option value="flex">قسم أسعار الفلاتة</option>
+                        <option value="boards">قسم أسعار البورد</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-darkbg-900 mb-1">اسم الجهاز / القطعة</label>
+                    <input type="text" id="prod-name" required placeholder="مثال: شاشة آيفون 13 برو ماكس وكالة" class="w-full p-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm font-semibold focus:border-gold-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-darkbg-900 mb-1">السعر (بالدينار العراقي)</label>
+                    <input type="text" id="prod-price" required placeholder="مثال: 150,000 د.ع" class="w-full p-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm font-semibold focus:border-gold-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-darkbg-900 mb-1">الوصف والمواصفات</label>
+                    <textarea id="prod-desc" rows="2" required placeholder="اكتب تفاصيل الجودة، الضمان، أو ملاحظات التركيب..." class="w-full p-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm font-semibold focus:border-gold-500 focus:outline-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-darkbg-900 mb-1">صورة المنتج (رفع من الجهاز أو رابط)</label>
+                    <div class="flex flex-col gap-2">
+                        <input type="file" id="prod-image-file" accept="image/*" onchange="handleImageUpload(event)" class="text-xs file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-500/20 file:text-gold-700 hover:file:bg-gold-500/30">
+                        <input type="url" id="prod-image-url" placeholder="أو ضع رابط صورة مباشر https://..." class="w-full p-2 rounded-xl bg-cream-100 border border-cream-300 text-xs focus:border-gold-500 focus:outline-none">
+                    </div>
+                    <div id="image-preview-box" class="mt-2 hidden">
+                        <img id="image-preview" src="" alt="معاينة" class="h-24 w-full object-cover rounded-xl border border-gold-500/40">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" onclick="closeModal('product-modal')" class="flex-1 py-3 rounded-xl bg-cream-200 text-darkbg-900 font-bold text-sm">إلغاء</button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl gold-gradient text-darkbg-950 font-black text-sm shadow-lg">حفظ المنتج</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ج) نافذة تثبيت التطبيق المباشر (PWA Install Modal) -->
+    <div id="install-modal" class="fixed inset-0 z-50 bg-darkbg-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-cream-50 w-full max-w-md rounded-3xl p-6 shadow-2xl border-2 border-gold-500 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-darkbg-900 border-2 border-gold-400 mx-auto flex items-center justify-center text-3xl mb-3 shadow-lg">
+                📲
+            </div>
+            <h3 class="text-xl font-black text-darkbg-900 mb-1">تثبيت تطبيق مركز عالم الهاتف</h3>
+            <p class="text-xs text-darkbg-800/80 mb-4 leading-relaxed">ثبّت التطبيق مباشرة على شاشة هاتفك للوصول السريع لأسعار الشاشات والفلاتات والبوردات بدون الحاجة لمتصفح.</p>
+
+            <!-- زر التثبيت التلقائي إن دعمه المتصفح -->
+            <button id="native-install-trigger" onclick="triggerNativeInstall()" class="hidden w-full py-3 mb-3 rounded-xl gold-gradient text-darkbg-950 font-black text-sm shadow-lg animate-bounce">
+                <i class="fa-solid fa-download ml-1"></i> اضغط هنا للتثبيت الفوري
+            </button>
+
+            <!-- خطوات التثبيت اليدوي للأندرويد والآيفون -->
+            <div class="bg-cream-100 rounded-2xl p-4 text-right space-y-2.5 border border-cream-300 text-xs mb-4">
+                <p class="font-extrabold text-darkbg-900 flex items-center gap-2">
+                    <i class="fa-brands fa-android text-emerald-600 text-base"></i> لمستخدمي أندرويد (Chrome):
+                </p>
+                <p class="text-darkbg-800/80 pr-6">اضغط على القائمة <b>(⋮)</b> في أعلى المتصفح ثم اختر <b>"الإضافة إلى الشاشة الرئيسية"</b> أو <b>"تثبيت التطبيق"</b>.</p>
+                
+                <hr class="border-cream-300">
+                
+                <p class="font-extrabold text-darkbg-900 flex items-center gap-2">
+                    <i class="fa-brands fa-apple text-darkbg-900 text-base"></i> لمستخدمي آيفون (Safari):
+                </p>
+                <p class="text-darkbg-800/80 pr-6">اضغط على زر المشاركة <b>(Share <i class="fa-solid fa-arrow-up-from-bracket"></i>)</b> في الأسفل ثم اختر <b>"إضافة إلى الصفحة الرئيسية"</b>.</p>
+            </div>
+
+            <button onclick="closeModal('install-modal')" class="w-full py-2.5 rounded-xl bg-darkbg-900 text-gold-300 font-bold text-sm">حسناً، فهمت</button>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-darkbg-900 text-gold-300 border border-gold-500 px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">تمت العملية بنجاح</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 8. المنطق البرمجي (JAVASCRIPT)              -->
+    <!-- ========================================== -->
+    <script>
+        // --- 1. البيانات الافتراضية للمنتجات ---
+        const DEFAULT_PRODUCTS = [
+            // قسم الشاشات
+            {
+                id: 'scr-1',
+                category: 'screens',
+                name: 'شاشة iPhone 13 Pro Max وكالة (OLED)',
+                price: '165,000 د.ع',
+                desc: 'شاشة أصلية تدعم تردد 120Hz وخاصية True Tone مع ضمان الفحص والتركيب.',
+                image: 'https://placehold.co/600x400/1a1714/ebd299?text=iPhone+13+Pro+Max+OLED'
+            },
+            {
+                id: 'scr-2',
+                category: 'screens',
+                name: 'شاشة Samsung Galaxy A54 5G سوبر أموليد',
+                price: '75,000 د.ع',
+                desc: 'شاشة Super AMOLED أصلية مع إطار (شاصي) تدعم البصمة السريعة تحت الشاشة.',
+                image: 'https://placehold.co/600x400/26221e/dfc07c?text=Samsung+A54+AMOLED'
+            },
+            {
+                id: 'scr-3',
+                category: 'screens',
+                name: 'شاشة Redmi Note 12 Pro عالية الدقة',
+                price: '45,000 د.ع',
+                desc: 'ألوان زاهية وسطوع عالي مطابق للأصلية مع تركيب احترافي مجاني.',
+                image: 'https://placehold.co/600x400/1a1714/c5a059?text=Redmi+Note+12+Pro'
+            },
+            // قسم الفلاتات
+            {
+                id: 'flx-1',
+                category: 'flex',
+                name: 'فلاتة شحن ومايك iPhone 11 / 12 / 13',
+                price: '20,000 د.ع',
+                desc: 'فلاتة شحن أصلية تدعم الشحن السريع ونقل البيانات مع مايكروفون عالي النقاء.',
+                image: 'https://placehold.co/600x400/1a1714/ebd299?text=iPhone+Charging+Flex'
+            },
+            {
+                id: 'flx-2',
+                category: 'flex',
+                name: 'فلاتة ربط الشاشة والبورد Samsung A51 / A71',
+                price: '12,000 د.ع',
+                desc: 'فلاتة توصيل رئيسية لحل مشاكل انقطاع الصورة أو الشحن المفاجئ.',
+                image: 'https://placehold.co/600x400/26221e/dfc07c?text=Samsung+Main+Flex'
+            },
+            // قسم البوردات
+            {
+                id: 'brd-1',
+                category: 'boards',
+                name: 'بورد شحن سفلي Samsung A32 / A52 أصلي',
+                price: '15,000 د.ع',
+                desc: 'بورد شحن متكامل يحتوي على منفذ Type-C وIC شحن سريع ومدخل سماعة.',
+                image: 'https://placehold.co/600x400/1a1714/ebd299?text=Samsung+Charging+Board'
+            },
+            {
+                id: 'brd-2',
+                category: 'boards',
+                name: 'بورد رئيسي (Motherboard) أجهزة آيفون وسامسونج',
+                price: 'حسب الموديل',
+                desc: 'تتوفر بوردات نظيفة غير مفتوحة مع صيانة وتبديل آيسيات الباور والشبكة.',
+                image: 'https://placehold.co/600x400/26221e/c5a059?text=Main+Motherboard'
+            }
+        ];
+
+        // --- 2. حالة التطبيق (State) ---
+        let products = [];
+        let currentCategory = 'screens';
+        let isDevMode = false;
+        let uploadedBase64Image = '';
+        let deferredPrompt = null;
+        const DEV_PASS = '1234';
+        const WHATSAPP_NUMBER = '9647781310390';
+
+        // --- 3. التهيئة عند فتح الصفحة ---
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            // تحميل المنتجات من LocalStorage أو استخدام الافتراضية
+            loadProducts();
+            
+            // فحص أوقات الدوام
+            updateStoreStatus();
+            setInterval(updateStoreStatus, 60000);
+
+            // تشغيل شاشة البداية (Splash Screen)
+            initSplashScreen();
+
+            // إعداد PWA Manifest ديناميكياً
+            setupPWAManifest();
+
+            // دعم زر الرجوع في المتصفح لإظهار شاشة الخروج
+            window.history.pushState({ page: 'home' }, '', '');
+            window.addEventListener('popstate', () => {
+                triggerExitScreen();
+                window.history.pushState({ page: 'home' }, '', '');
+            });
+        });
+
+        // --- 4. منطق شاشة البداية وشاشة الخروج ---
+        function initSplashScreen() {
+            const progress = document.getElementById('splash-progress');
+            let width = 0;
+            const interval = setInterval(() => {
+                width += 4;
+                progress.style.width = width + '%';
+                if (width >= 100) {
+                    clearInterval(interval);
+                    setTimeout(enterApp, 300);
+                }
+            }, 90);
+        }
+
+        function enterApp() {
+            const splash = document.getElementById('splash-screen');
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.classList.add('hidden');
+            }, 600);
+        }
+
+        function triggerExitScreen() {
+            const exitScreen = document.getElementById('exit-screen');
+            exitScreen.classList.remove('hidden');
+            exitScreen.classList.add('flex');
+        }
+
+        function cancelExit() {
+            const exitScreen = document.getElementById('exit-screen');
+            exitScreen.classList.add('hidden');
+            exitScreen.classList.remove('flex');
+        }
+
+        function confirmFinalExit() {
+            // محاولة إغلاق النافذة أو إظهار شاشة وداع نهائية
+            try {
+                window.close();
+            } catch (e) {}
+            
+            document.body.innerHTML = `
+                <div class="min-h-screen bg-darkbg-950 text-cream-50 flex flex-col items-center justify-center p-6 text-center">
+                    <div class="w-20 h-20 rounded-full gold-gradient text-darkbg-950 flex items-center justify-center text-3xl mb-4 shadow-xl">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h2 class="text-2xl font-black gold-text-gradient mb-2">شكراً لزيارتكم مركز عالم الهاتف</h2>
+                    <p class="text-sm text-cream-200/80 max-w-md mb-6">نتمنى أن تكون تجربتكم معنا قد نالت رضاكم. أنتم دائماً في صلب عالمنا.</p>
+                    <button onclick="location.reload()" class="px-6 py-3 rounded-xl gold-gradient text-darkbg-950 font-black text-sm shadow-lg">
+                        إعادة فتح التطبيق
+                    </button>
+                </div>
+            `;
+        }
+
+        // معالجة الصورة في حال عدم توفر الملف المحلي في بيئة المعاينة
+        function handleImageFallback(imgElement, type) {
+            imgElement.onerror = null;
+            // إنشاء بطاقة ترحيب/وداع مطابقة تماماً لهوية الصورة 1000540118.png
+            const parent = imgElement.parentElement;
+            imgElement.style.display = 'none';
+            
+            const customCard = document.createElement('div');
+            customCard.className = 'w-full h-full bg-gradient-to-b from-cream-50 via-cream-100 to-cream-200 flex flex-col items-center justify-center p-6 text-center relative';
+            customCard.innerHTML = `
+                <div class="w-24 h-24 rounded-full bg-gold-500/15 border-2 border-gold-500 flex items-center justify-center mb-3 shadow-md">
+                    <i class="fa-solid fa-mobile-screen-button text-4xl text-gold-600"></i>
+                </div>
+                <h2 class="text-2xl font-black text-darkbg-900 mb-3">عالم الهاتف</h2>
+                <p class="text-base font-extrabold text-darkbg-900 leading-relaxed max-w-xs mb-2">
+                    شكراً لزيارتكم، نأمل أن تجربتكم الفريدة في عالم الهاتف كانت موفقة ونالت رضاكم.
+                </p>
+                <p class="text-xs font-bold text-darkbg-800/75">مرافقنا تتوق لرؤيتكم مجدداً،<br>أنتم دائماً في صلب عالمنا. 💛</p>
+            `;
+            parent.insertBefore(customCard, parent.firstChild);
+        }
+
+        // --- 5. فحص أوقات الدوام الرسمي ---
+        function updateStoreStatus() {
+            const now = new Date();
+            const currentHour = now.getHours() + now.getMinutes() / 60;
+            
+            // الفترات:
+            // 1) 8:00 ص (8) إلى 12:00 ظ (12)
+            // 2) 2:00 ظ (14) إلى 6:00 م (18)
+            // 3) 8:00 م (20) إلى 11:00 ل (23)
+            const isOpen = (currentHour >= 8 && currentHour < 12) ||
+                           (currentHour >= 14 && currentHour < 18) ||
+                           (currentHour >= 20 && currentHour < 23);
+
+            const dot = document.getElementById('status-dot');
+            const text = document.getElementById('status-text');
+
+            if (isOpen) {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping';
+                text.textContent = 'المحل مفتوح الآن — نرحب بزيارتكم';
+                text.className = 'text-emerald-300';
+            } else {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+                text.textContent = 'مغلق حالياً — راجع أوقات الدوام أدناه';
+                text.className = 'text-amber-300';
+            }
+        }
+
+        // --- 6. إدارة المنتجات وعرضها ---
+        function loadProducts() {
+            const saved = localStorage.getItem('phone_world_products_v1');
+            if (saved) {
+                try {
+                    products = JSON.parse(saved);
+                } catch (e) {
+                    products = [...DEFAULT_PRODUCTS];
+                }
+            } else {
+                products = [...DEFAULT_PRODUCTS];
+                saveProductsToStorage();
+            }
+            updateCategoryCounts();
+            renderProducts();
+        }
+
+        function saveProductsToStorage() {
+            localStorage.setItem('phone_world_products_v1', JSON.stringify(products));
+            updateCategoryCounts();
+        }
+
+        function updateCategoryCounts() {
+            document.getElementById('count-screens').textContent = `${products.filter(p => p.category === 'screens').length} منتج`;
+            document.getElementById('count-flex').textContent = `${products.filter(p => p.category === 'flex').length} منتج`;
+            document.getElementById('count-boards').textContent = `${products.filter(p => p.category === 'boards').length} منتج`;
+        }
+
+        function switchCategory(cat) {
+            currentCategory = cat;
+            ['screens', 'flex', 'boards'].forEach(c => {
+                const btn = document.getElementById(`tab-${c}`);
+                if (c === cat) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-darkbg-900');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-darkbg-900');
+                }
+            });
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+
+            const filtered = products.filter(p => {
+                const matchCat = p.category === currentCategory;
+                const matchQuery = !query || p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            filtered.forEach(item => {
+                const whatsappMsg = encodeURIComponent(`مرحباً مركز عالم الهاتف 📱\nأرغب بالاستفسار / طلب القطعة التالية:\n• القطعة: ${item.name}\n• السعر المعروض: ${item.price}`);
+                const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMsg}`;
+
+                const card = document.createElement('div');
+                card.className = 'bg-cream-50 rounded-3xl overflow-hidden shadow-md border border-gold-500/30 hover:border-gold-500 transition-all duration-300 flex flex-col justify-between group';
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-44 w-full bg-darkbg-900 overflow-hidden">
+                            <img src="${item.image}" onerror="this.src='https://placehold.co/600x400/1a1714/ebd299?text=مركز+عالم+الهاتف'" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-darkbg-950/85 backdrop-blur-sm border border-gold-400/50 text-gold-300 font-black text-xs shadow">
+                                ${item.price}
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-black text-base text-darkbg-900 mb-1.5 leading-snug">${item.name}</h3>
+                            <p class="text-xs text-darkbg-800/80 leading-relaxed line-clamp-3">${item.desc}</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 pt-0 space-y-2">
+                        <a href="${whatsappLink}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow transition active:scale-95 flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>اطلب القطعة عبر واتساب</span>
+                        </a>
+
+                        ${isDevMode ? `
+                        <div class="grid grid-cols-2 gap-2 pt-1 border-t border-cream-300">
+                            <button onclick="editProduct('${item.id}')" class="py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-900 font-bold text-xs flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-pen-to-square"></i> تعديل
+                            </button>
+                            <button onclick="deleteProduct('${item.id}')" class="py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-800 font-bold text-xs flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-trash"></i> حذف
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- 7. وضع المطور (Admin / Developer Mode) ---
+        function handleDevButtonClick() {
+            if (isDevMode) {
+                showToast('وضع المطور مُفعّل بالفعل');
+            } else {
+                document.getElementById('dev-password-input').value = '';
+                openModal('dev-login-modal');
+            }
+        }
+
+        function verifyDevPassword() {
+            const input = document.getElementById('dev-password-input').value;
+            if (input === DEV_PASS) {
+                isDevMode = true;
+                closeModal('dev-login-modal');
+                document.getElementById('dev-banner').classList.remove('hidden');
+                document.getElementById('add-product-btn').classList.remove('hidden');
+                document.getElementById('dev-lock-icon').className = 'fa-solid fa-unlock text-emerald-400';
+                document.getElementById('dev-active-dot').classList.remove('hidden');
+                renderProducts();
+                showToast('تم تفعيل وضع المطور بنجاح');
+            } else {
+                showToast('رمز المرور غير صحيح! الرمز الافتراضي 1234');
+            }
+        }
+
+        function logoutDevMode() {
+            isDevMode = false;
+            document.getElementById('dev-banner').classList.add('hidden');
+            document.getElementById('add-product-btn').classList.add('hidden');
+            document.getElementById('dev-lock-icon').className = 'fa-solid fa-lock';
+            document.getElementById('dev-active-dot').classList.add('hidden');
+            renderProducts();
+            showToast('تم إغلاق وضع المطور');
+        }
+
+        // إضافة / تعديل / حذف المنتجات
+        function openProductModal(product = null) {
+            uploadedBase64Image = '';
+            document.getElementById('product-form').reset();
+            document.getElementById('image-preview-box').classList.add('hidden');
+
+            if (product) {
+                document.getElementById('modal-title').textContent = 'تعديل بيانات المنتج';
+                document.getElementById('prod-id').value = product.id;
+                document.getElementById('prod-category').value = product.category;
+                document.getElementById('prod-name').value = product.name;
+                document.getElementById('prod-price').value = product.price;
+                document.getElementById('prod-desc').value = product.desc;
+                
+                if (product.image.startsWith('data:image')) {
+                    uploadedBase64Image = product.image;
+                } else {
+                    document.getElementById('prod-image-url').value = product.image;
+                }
+                document.getElementById('image-preview').src = product.image;
+                document.getElementById('image-preview-box').classList.remove('hidden');
+            } else {
+                document.getElementById('modal-title').textContent = 'إضافة منتج جديد';
+                document.getElementById('prod-id').value = '';
+                document.getElementById('prod-category').value = currentCategory;
+            }
+            openModal('product-modal');
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedBase64Image = e.target.result;
+                document.getElementById('image-preview').src = uploadedBase64Image;
+                document.getElementById('image-preview-box').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const id = document.getElementById('prod-id').value;
+            const category = document.getElementById('prod-category').value;
+            const name = document.getElementById('prod-name').value.trim();
+            const price = document.getElementById('prod-price').value.trim();
+            const desc = document.getElementById('prod-desc').value.trim();
+            const urlInput = document.getElementById('prod-image-url').value.trim();
+
+            const finalImage = uploadedBase64Image || urlInput || 'https://placehold.co/600x400/1a1714/ebd299?text=مركز+عالم+الهاتف';
+
+            if (id) {
+                // تحديث منتج موجود
+                const idx = products.findIndex(p => p.id === id);
+                if (idx !== -1) {
+                    products[idx] = { id, category, name, price, desc, image: finalImage };
+                }
+                showToast('تم تحديث المنتج بنجاح');
+            } else {
+                // إضافة منتج جديد
+                const newProd = {
+                    id: 'prod-' + Date.now(),
+                    category,
+                    name,
+                    price,
+                    desc,
+                    image: finalImage
+                };
+                products.unshift(newProd);
+                showToast('تمت إضافة المنتج الجديد بنجاح');
+            }
+
+            saveProductsToStorage();
+            switchCategory(category);
+            closeModal('product-modal');
+        }
+
+        function editProduct(id) {
+            const prod = products.find(p => p.id === id);
+            if (prod) openProductModal(prod);
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            saveProductsToStorage();
+            renderProducts();
+            showToast('تم حذف المنتج');
+        }
+
+        // تصدير واستيراد البيانات JSON
+        function exportDataJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(products, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "phone_world_prices_backup.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast('تم تصدير نسخة الأسعار بنجاح');
+        }
+
+        function importDataJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        products = imported;
+                        saveProductsToStorage();
+                        renderProducts();
+                        showToast('تم استيراد البيانات بنجاح');
+                    }
+                } catch (err) {
+                    showToast('ملف غير صالح!');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // --- 8. إعدادات PWA والتثبيت المباشر ---
+        function setupPWAManifest() {
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#1a1714"/><circle cx="220" cy="260" r="140" fill="none" stroke="#c5a059" stroke-width="18"/><ellipse cx="220" cy="260" rx="70" ry="140" fill="none" stroke="#c5a059" stroke-width="14"/><line x1="80" y1="260" x2="360" y2="260" stroke="#c5a059" stroke-width="14"/><g transform="rotate(18 320 250)"><rect x="240" y="90" width="160" height="310" rx="28" fill="#1a1714" stroke="#ebd299" stroke-width="18"/><circle cx="320" cy="365" r="12" fill="#ebd299"/></g></svg>`;
+            const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
+
+            const manifest = {
+                name: "مركز عالم الهاتف",
+                short_name: "عالم الهاتف",
+                description: "صيانة الهواتف والشاشات والإكسسوارات - البصرة شط العرب",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#f7f3eb",
+                theme_color: "#1a1714",
+                icons: [
+                    { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
+                    { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
+                ]
+            };
+
+            const stringManifest = JSON.stringify(manifest);
+            const blob = new Blob([stringManifest], { type: 'application/json' });
+            const manifestURL = URL.createObjectURL(blob);
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = manifestURL;
+            document.head.appendChild(link);
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('native-install-trigger').classList.remove('hidden');
+        });
+
+        function openInstallModal() {
+            openModal('install-modal');
+        }
+
+        async function triggerNativeInstall() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast('شكراً لتثبيت تطبيق مركز عالم الهاتف!');
+                }
+                deferredPrompt = null;
+                closeModal('install-modal');
+            }
+        }
+
+        // --- 9. دوال مساعدة للنوافذ والإشعارات ---
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
